@@ -68,8 +68,46 @@ copies of the films or episodes.
   some variants need it.
 - `category`: the Discover shelf the cut goes on.
 - `poster` (optional): an https image.
+- `season` (optional): `christmas` or `halloween`, for Discover's seasonal shelf.
+- `tag_rules` (optional): for a themed supercut, which tags pick the scenes.
+  See below.
 
 The full rules are in [`schema/index.schema.json`](schema/index.schema.json).
+
+### Themed supercuts
+
+`kind` may be `supercut`. For a tag-rule cut (a winter edition, a character
+montage), add optional `tag_rules` so Discover can show what the cut contains
+before anyone installs it. A documented example is
+[`examples/winter-supercut.json`](examples/winter-supercut.json):
+
+```json
+{
+  "name": "Winter at Hogwarts",
+  "repo": "https://github.com/example/winter-at-hogwarts",
+  "kind": "supercut",
+  "category": "Supercuts",
+  "tagline": "Christmas or snow, in source order",
+  "season": "christmas",
+  "sources": [
+    {"tmdb": 671, "title": "Harry Potter and the Philosopher's Stone"}
+  ],
+  "tag_rules": {
+    "tags_any": ["christmas", "snow"],
+    "status": "accepted",
+    "min_segment": 2.0
+  }
+}
+```
+
+- `tags_any` / `tags_all`: scene tags the cut keeps (any = union, all = intersection).
+- `status`: which moments to use; default `accepted`.
+- `found_by`, `min_segment`, `max_segment`: optional filters, same meaning as
+  in FansCut's themed timeline builder.
+- `season`: `christmas` or `halloween`, for Discover's seasonal shelf.
+
+The `fanscut.json` in the cut repo is still the recipe FansCut installs.
+`tag_rules` on the index is only a hint for the Discover gallery.
 
 ```bash
 python scripts/validate.py            # the shape
