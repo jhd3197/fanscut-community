@@ -35,6 +35,11 @@
         "tagline": { "type": "string", "maxLength": 80 },
         "poster": { "type": "string", "pattern": "^https://", "description": "Optional poster image (https)." },
         "variants": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 60 } },
+        "season": {
+          "enum": ["christmas", "halloween"],
+          "description": "Optional seasonal shelf on Discover."
+        },
+        "tag_rules": { "$ref": "#/$defs/tag_rules" },
         "sources": {
           "type": "array",
           "minItems": 1,
@@ -43,6 +48,23 @@
           "items": { "$ref": "#/$defs/source" }
         }
       }
+    },
+    "tag_rules": {
+      "type": "object",
+      "description": "For a themed supercut: which tags pick the scenes. FansCut already understands this shape on Discover; the recipe in the cut repo is still the source of truth.",
+      "additionalProperties": false,
+      "properties": {
+        "tags_any": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+        "tags_all": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+        "status": { "enum": ["accepted", "proposed", "rejected", "any"], "default": "accepted" },
+        "found_by": { "type": "string", "maxLength": 40 },
+        "min_segment": { "type": "number", "minimum": 0 },
+        "max_segment": { "type": "number", "minimum": 0 }
+      },
+      "anyOf": [
+        { "required": ["tags_any"] },
+        { "required": ["tags_all"] }
+      ]
     },
     "source": {
       "type": "object",
