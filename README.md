@@ -114,6 +114,15 @@ python scripts/validate.py            # the shape
 python scripts/validate.py --online   # plus: every repo is public with a recipe
 ```
 
+## Stars are votes
+
+[fanscut.com/community](https://fanscut.com/community/) lists the cuts here and
+puts the ones with the most GitHub stars first. So a star on a cut's own repo is
+a vote for it. `scripts/stars.py` counts them once a day, and again when this
+list changes. The counts are in
+[`stars.json`](https://raw.githubusercontent.com/jhd3197/fanscut-community/stars/stars.json)
+on the `stars` branch, which holds nothing else and is written over each time.
+
 ## Rules
 
 - One franchise per cut. A cut stays inside one series or film collection.
