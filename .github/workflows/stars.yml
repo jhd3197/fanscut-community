@@ -1,0 +1,41 @@
+name: Count stars
+
+# Stars are the votes: https://fanscut.com/community/ puts the most starred cuts
+# first. This counts them once a day, and right away when the list changes. The
+# counts live on a branch of their own, `stars`, which holds that one file and no
+# history. So `main` only changes when somebody changes the list.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  push:
+    branches: [main]
+    paths: [index.json, scripts/stars.py, .github/workflows/stars.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: stars
+
+jobs:
+  count:
+    name: count stars
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/stars.py > stars.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Keep the counts on the stars branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --orphan stars
+          git add stars.json
+          git commit -m 'Update star counts'
+          git push --force origin stars
