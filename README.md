@@ -18,7 +18,7 @@ copies of the films or episodes.
 
 | Cut | Kind | Needs |
 |---|---|---|
-| _None yet._ | | |
+| [Took](https://github.com/jhd3197/took) | merge | [Film 1](https://www.themoviedb.org/movie/49051), [2](https://www.themoviedb.org/movie/57158) and [3](https://www.themoviedb.org/movie/122917), all Extended |
 
 ## How FansCut uses it
 

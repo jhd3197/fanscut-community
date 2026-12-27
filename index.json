@@ -1,5 +1,18 @@
 {
   "schema": 1,
-  "updated": "2026-11-25",
-  "cuts": []
+  "updated": "2026-12-27",
+  "cuts": [
+    {
+      "name": "Took",
+      "repo": "https://github.com/jhd3197/took",
+      "kind": "merge",
+      "category": "Fantasy",
+      "tagline": "Three long films, one short book, one movie of 4 h 47 min",
+      "sources": [
+        {"tmdb": 49051, "title": "Film 1", "edition": "Extended"},
+        {"tmdb": 57158, "title": "Film 2", "edition": "Extended"},
+        {"tmdb": 122917, "title": "Film 3", "edition": "Extended"}
+      ]
+    }
+  ]
 }
