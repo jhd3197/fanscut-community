@@ -1,12 +1,12 @@
 {
-  "name": "Winter at Hogwarts",
-  "repo": "https://github.com/example/winter-at-hogwarts",
+  "name": "Snow Day",
+  "repo": "https://github.com/example/snow-day",
   "kind": "supercut",
   "category": "Supercuts",
   "tagline": "Christmas or snow, in source order",
   "season": "christmas",
   "sources": [
-    {"tmdb": 671, "title": "Harry Potter and the Philosopher's Stone"}
+    {"tmdb": 671, "title": "Film 1"}
   ],
   "tag_rules": {
     "tags_any": ["christmas", "snow"],

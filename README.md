@@ -2,7 +2,7 @@
 
 The list of fan cuts that [FansCut](https://github.com/jhd3197/FansCut) shows on
 **Discover**. FansCut reads [`index.json`](index.json) and checks every entry
-against the viewer's own library, so it can say "Ready", "Missing Episode IX",
+against the viewer's own library, so it can say "Ready", "Missing Film 2",
 or offer an install.
 
 This repo is only the list. Each cut lives in its own repo with its recipe,
@@ -55,8 +55,8 @@ copies of the films or episodes.
   "category": "Fantasy",
   "tagline": "One line, up to 80 characters",
   "sources": [
-    {"tmdb": 49051, "title": "The Hobbit: An Unexpected Journey", "edition": "Extended"},
-    {"tmdb": 120, "title": "The Fellowship of the Ring", "edition": "Extended", "optional": true}
+    {"tmdb": 49051, "title": "Film 1", "edition": "Extended"},
+    {"tmdb": 120, "title": "Film 2", "edition": "Extended", "optional": true}
   ],
   "variants": ["Book cut"]
 }
@@ -64,8 +64,8 @@ copies of the films or episodes.
 
 - `kind`: `merge`, `supercut`, `order`, `canon`, `character`, `chronological` or `cut`.
 - `sources`: what a viewer must own. Films use `tmdb`, shows use `tvdb`
-  (plus `episodes` for how many it uses). Mark a source `optional` when only
-  some variants need it.
+  (plus `episodes` for how many it uses). The id finds the film, so `title` can
+  stay "Film 1". Mark a source `optional` when only some variants need it.
 - `category`: the Discover shelf the cut goes on.
 - `poster` (optional): an https image.
 - `season` (optional): `christmas` or `halloween`, for Discover's seasonal shelf.
@@ -83,14 +83,14 @@ before anyone installs it. A documented example is
 
 ```json
 {
-  "name": "Winter at Hogwarts",
-  "repo": "https://github.com/example/winter-at-hogwarts",
+  "name": "Snow Day",
+  "repo": "https://github.com/example/snow-day",
   "kind": "supercut",
   "category": "Supercuts",
   "tagline": "Christmas or snow, in source order",
   "season": "christmas",
   "sources": [
-    {"tmdb": 671, "title": "Harry Potter and the Philosopher's Stone"}
+    {"tmdb": 671, "title": "Film 1"}
   ],
   "tag_rules": {
     "tags_any": ["christmas", "snow"],
