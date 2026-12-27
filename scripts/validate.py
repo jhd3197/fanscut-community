@@ -10,6 +10,7 @@ entry instead of failing: here a bad entry fails the check, so it never ships.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -144,8 +145,12 @@ def check_examples(errors: list[str]) -> None:
 def check_online(slug: str, errors: list[str]) -> None:
     """The repo must be public (FansCut installs it without a token) with a recipe."""
     url = f"https://api.github.com/repos/{slug}/contents/fanscut.json"
-    req = urllib.request.Request(url, headers={"User-Agent": "fanscut-community-ci",
-                                               "Accept": "application/vnd.github+json"})
+    headers = {"User-Agent": "fanscut-community-ci", "Accept": "application/vnd.github+json"}
+    # GitHub answers few questions without a token. The one CI has only opens this repo, so
+    # somebody's private repo stays "not public".
+    if token := os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=20):
             pass
