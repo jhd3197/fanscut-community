@@ -34,6 +34,10 @@ copies of the films or episodes.
 
 ## Adding a cut
 
+Did an AI agent make the cut with you? Ask it to share it. With the
+[prompt FansCut gives you](https://fanscut.com/make-a-cut-with-ai/), it knows these
+steps, and shows you what goes online first.
+
 1. Put the cut in its own **public** GitHub repo, with these at the root:
    - `fanscut.json`: the recipe. Make it in FansCut (New cut from template, the
      editor, then Export). Run `fanscut recipe validate --file fanscut.json`.
@@ -116,10 +120,9 @@ python scripts/validate.py --online   # plus: every repo is public with a recipe
 
 ## Stars are votes
 
-[fanscut.com/community](https://fanscut.com/community/) lists the cuts here and
-puts the ones with the most GitHub stars first. So a star on a cut's own repo is
-a vote for it. `scripts/stars.py` counts them once a day, and again when this
-list changes. The counts are in
+A star on a cut's own repo is a vote for it. `scripts/stars.py` counts them once a
+day, and again when this list changes. FansCut shows them on each cut and puts the most
+starred first. The counts are in
 [`stars.json`](https://raw.githubusercontent.com/jhd3197/fanscut-community/stars/stars.json)
 on the `stars` branch, which holds nothing else and is written over each time.
 
