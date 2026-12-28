@@ -8,6 +8,7 @@
       "kind": "merge",
       "category": "Fantasy",
       "tagline": "Three long films, one short book, one movie of 5 h 12 min",
+      "poster": "https://raw.githubusercontent.com/jhd3197/took/main/assets/poster.jpg",
       "sources": [
         {"tmdb": 49051, "title": "Film 1", "edition": "Extended"},
         {"tmdb": 57158, "title": "Film 2", "edition": "Extended"},
