@@ -41,5 +41,19 @@
         {"tmdb": 37135, "title": "Film 5 (1999)"}
       ]
     }
+  ],
+  "joined": [
+    {
+      "file": "joined/hike.json",
+      "about": "The three films played straight on, without the logos and credits in between."
+    },
+    {
+      "file": "joined/stag.json",
+      "about": "The eight films with an intermission before each one. The credits play only after the last."
+    },
+    {
+      "file": "joined/thaw.json",
+      "about": "All 61 episodes as one film, without the openings, recaps and credits in between."
+    }
   ]
 }

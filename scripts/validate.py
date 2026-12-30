@@ -20,7 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KINDS = {"merge", "supercut", "order", "canon", "character", "chronological", "cut"}
 REPO = re.compile(r"^https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+?)(?:\.git)?/?$")
-TOP = {"schema", "updated", "cuts"}
+TOP = {"schema", "updated", "cuts", "joined"}
+JOINED = re.compile(r"joined/([a-z0-9][a-z0-9-]{0,39})\.json")
+WHOLE = 0.5  # seconds: an end this close to the file's own is no cut
 CUT = {"name", "repo", "kind", "category", "tagline", "poster", "variants", "sources",
        "season", "tag_rules"}
 SEASONS = {"christmas", "halloween"}
@@ -128,6 +130,58 @@ def check_tag_rules(where: str, raw: object, errors: list[str]) -> None:
         errors.append(f"{where}: max_segment is shorter than min_segment")
 
 
+def check_joined(listed: object, errors: list[str]) -> int:
+    """The joined movies: each file is listed once, says what it plays by id and not by name,
+    and has a fingerprint wherever something is cut. Returns how many there are."""
+    if not isinstance(listed, list) or len(listed) > 50:
+        errors.append("joined: a list of up to 50")
+        return 0
+    files = []
+    for i, entry in enumerate(listed):
+        where = f"joined[{i}]"
+        if not isinstance(entry, dict) or set(entry) != {"file", "about"}:
+            errors.append(f"{where}: want file and about, and nothing else")
+            continue
+        text(entry["about"], 200, f"{where}.about", errors, required=True)
+        name = str(entry["file"])
+        if not JOINED.fullmatch(name):
+            errors.append(f"{where}.file: want joined/<name>.json")
+            continue
+        files.append(name)
+        try:
+            check_joined_file(name, json.loads((ROOT / name).read_text(encoding="utf-8")), errors)
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            errors.append(f"{name}: {exc.__class__.__name__}: {exc}")
+    there = {f"joined/{p.name}" for p in (ROOT / "joined").glob("*.json")}
+    for name in sorted(there - set(files)):
+        errors.append(f"{name}: not in index.json")
+    if len(set(files)) < len(files):
+        errors.append("joined: a file is listed twice")
+    return len(files)
+
+
+def check_joined_file(name: str, cut: dict, errors: list[str]) -> None:
+    sources, parts = cut["sources"], cut["parts"]
+    segments = parts[0]["segments"]
+    if cut["schema"] != 2 or cut["kind"] != "timeline" or len(parts) != 1 or len(segments) < 2:
+        errors.append(f"{name}: want one part with two films or more")
+    if len({s["src"] for s in segments}) < len(segments):
+        errors.append(f"{name}: plays one of them twice")
+    for src, s in sources.items():
+        if s.get("title") or s.get("note"):
+            errors.append(f"{name}: {src} has a name. Leave it out, the id says what it is")
+        if not (s.get("tmdb") if s.get("kind") == "movie" else cut["series"].get("tvdb_id")):
+            errors.append(f"{name}: {src} has no id")
+        if not s.get("duration"):
+            errors.append(f"{name}: {src} has no duration")
+    for s in segments:
+        cut_at = {"start"} if s["start"] > 0 else set()
+        if s["end"] < sources[s["src"]]["duration"] - WHOLE:
+            cut_at.add("end")
+        if cut_at != set(s.get("anchors", {})):
+            errors.append(f"{name}: {s['src']} needs a fingerprint at its cuts, and only there")
+
+
 def check_examples(errors: list[str]) -> None:
     """Shape-check documentation examples. They are not published, so no --online."""
     folder = ROOT / "examples"
@@ -181,6 +235,7 @@ def main(argv: list[str]) -> int:
             if slug in slugs:
                 errors.append(f"cuts[{i}]: {slug} is listed twice")
             slugs.append(slug)
+    joined = check_joined(doc.get("joined", []), errors)
     check_examples(errors)
     if "--online" in argv:
         for slug in slugs:
@@ -188,7 +243,8 @@ def main(argv: list[str]) -> int:
     for e in errors:
         print(e)
     n = len(doc["cuts"])
-    print(f"{'FAIL' if errors else 'ok'}: {n} cut{'' if n == 1 else 's'}, {len(errors)} problem(s)")
+    print(f"{'FAIL' if errors else 'ok'}: {n} cut{'' if n == 1 else 's'}, {joined} joined, "
+          f"{len(errors)} problem(s)")
     return 1 if errors else 0
 
 

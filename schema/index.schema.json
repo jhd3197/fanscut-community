@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/jhd3197/fanscut-community/main/schema/index.schema.json",
   "title": "FansCut community index",
-  "description": "The cuts FansCut lists on Discover. Each entry links to a public repo that holds the recipe (fanscut.json); the index never holds recipes, media or artwork.",
+  "description": "The cuts FansCut lists on Discover. Each entry links to a public repo that holds the recipe (fanscut.json); the index never holds media or artwork.",
   "type": "object",
   "required": ["schema", "cuts"],
   "additionalProperties": false,
@@ -13,6 +13,20 @@
       "type": "array",
       "maxItems": 2000,
       "items": { "$ref": "#/$defs/cut" }
+    },
+    "joined": {
+      "type": "array",
+      "maxItems": 50,
+      "description": "Movies that play whole films or episodes one after the other. Their cut files are in joined/.",
+      "items": {
+        "type": "object",
+        "required": ["file", "about"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string", "pattern": "^joined/[a-z0-9][a-z0-9-]{0,39}\\.json$" },
+          "about": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
     }
   },
   "$defs": {

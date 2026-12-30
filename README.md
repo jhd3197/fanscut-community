@@ -21,8 +21,23 @@ Choose a poster here to see the recipe, the editions it uses and how to build it
 The library check covers the main recipe. Look under **More from** on the project's page for the other
 volumes and extras. Each one has its own list of films or episodes.
 
-Posters link to artwork in the project repositories. The recipes contain timings and fingerprints so
+The three projects host their own recipes and posters. Only [joined movies](#joined-movies) have their recipe here. The recipes contain timings and fingerprints so
 FansCut can match the scenes in your own copies. No films, episodes, soundtracks or subtitles are included.
+
+## Joined movies
+
+These play whole films or episodes one after the other, as one movie. Each is one
+small file in [`joined/`](joined), and FansCut offers it when the viewer has the films.
+
+| Movie | What plays |
+|---|---|
+| Hike | Three films straight on, without the logos and credits in between |
+| Stag | Eight films with an intermission before each one |
+| Thaw | All 61 episodes of a show, without the openings, recaps and credits in between |
+
+To add one, press **Save as a cut file** on its page in FansCut, and put the file in `joined/` under
+its own name. Take the `title` and `note` out of each entry in `sources`, so no real names are
+in it. Then add it to `joined` in `index.json` and to this table. FansCut 0.1.19 and newer read them.
 
 ## How FansCut uses it
 
