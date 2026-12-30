@@ -1,24 +1,28 @@
 # FansCut Community
 
-The list of fan cuts that [FansCut](https://github.com/jhd3197/FansCut) shows on
-**Discover**. FansCut reads [`index.json`](index.json) and checks every entry
-against the viewer's own library, so it can say "Ready", "Missing Film 2",
-or offer an install.
+[Open Community in FansCut](https://fanscut.com/community/) to see which cuts you can make from your library.
+Choose a poster here to see the recipe, the editions it uses and how to build it.
 
-This repo is only the list. Each cut lives in its own repo with its recipe,
-`fanscut.json`. A recipe holds timestamps, ordering and fingerprints that
-re-time the cuts to the viewer's own copies. **Nothing here, and nothing in a
-cut repo, contains video, audio, subtitles or artwork.** Viewers need their own
-copies of the films or episodes.
+<p align="center">
+  <a href="https://github.com/jhd3197/took"><img src="https://raw.githubusercontent.com/jhd3197/took/main/assets/poster.jpg" width="31%" alt="Took"></a>
+  <a href="https://github.com/jhd3197/leaf"><img src="https://raw.githubusercontent.com/jhd3197/leaf/main/assets/poster.jpg" width="31%" alt="Leaf Cut"></a>
+  <a href="https://github.com/jhd3197/waltz"><img src="https://raw.githubusercontent.com/jhd3197/waltz/main/assets/poster.jpg" width="31%" alt="Waltz"></a>
+</p>
 
 ## Cuts in the index
 
-> This table mirrors [`index.json`](index.json). FansCut reads the JSON; if the
-> two disagree, the JSON is right.
+| Open in FansCut | What you can make | What the main cut needs |
+| --- | --- | --- |
+| [Took](https://fanscut.com/community/jhd3197/took/) | Three films in one 5 h 12 min movie | [Film 1](https://www.themoviedb.org/movie/49051), [2](https://www.themoviedb.org/movie/57158) and [3](https://www.themoviedb.org/movie/122917), all Extended |
+| [Leaf Cut](https://fanscut.com/community/jhd3197/leaf/) | Two movies, with [Volume II](https://github.com/jhd3197/leaf/blob/main/outline-2.md) in draft (spoilers) | Episodes 1 to 19 of [the series](https://thetvdb.com/?tab=series&id=78857) |
+| [Waltz](https://fanscut.com/community/jhd3197/waltz/) | [25 songs from 17 animated films](https://github.com/jhd3197/waltz/blob/main/film-cuts.md) in five volumes | The five animated films in [Wild Horizons](https://github.com/jhd3197/waltz/blob/main/film-cuts.md#waltz-i---wild-horizons) |
 
-| Cut | Kind | Needs |
-|---|---|---|
-| [Took](https://github.com/jhd3197/took) | merge | [Film 1](https://www.themoviedb.org/movie/49051), [2](https://www.themoviedb.org/movie/57158) and [3](https://www.themoviedb.org/movie/122917), all Extended |
+[FansCut](https://github.com/jhd3197/FansCut) reads [the index](index.json) to show one card per project.
+The library check covers the main recipe. Look under **More from** on the project's page for the other
+volumes and extras. Each one has its own list of films or episodes.
+
+Posters link to artwork in the project repositories. The recipes contain timings and fingerprints so
+FansCut can match the scenes in your own copies. No films, episodes, soundtracks or subtitles are included.
 
 ## How FansCut uses it
 
@@ -70,7 +74,7 @@ steps, and shows you what goes online first.
 - `sources`: what a viewer must own. Films use `tmdb`, shows use `tvdb`
   (plus `episodes` for how many it uses). The id finds the film, so `title` can
   stay "Film 1". Mark a source `optional` when only some variants need it.
-- `category`: the Discover shelf the cut goes on.
+- `category`: the Community category the cut goes on.
 - `poster` (optional): an https image.
 - `season` (optional): `christmas` or `halloween`, for Discover's seasonal shelf.
 - `tag_rules` (optional): for a themed supercut, which tags pick the scenes.
