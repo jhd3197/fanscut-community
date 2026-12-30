@@ -14,6 +14,32 @@
         {"tmdb": 57158, "title": "Film 2", "edition": "Extended"},
         {"tmdb": 122917, "title": "Film 3", "edition": "Extended"}
       ]
+    },
+    {
+      "name": "Leaf Cut",
+      "repo": "https://github.com/jhd3197/leaf",
+      "kind": "cut",
+      "category": "Anime",
+      "tagline": "Episodes 1 to 19 in one movie. Volume II (draft) covers episodes 20 to 80.",
+      "poster": "https://raw.githubusercontent.com/jhd3197/leaf/main/assets/poster.jpg",
+      "sources": [
+        {"tvdb": 78857, "title": "Episodes 1 to 19", "episodes": 19}
+      ]
+    },
+    {
+      "name": "Waltz",
+      "repo": "https://github.com/jhd3197/waltz",
+      "kind": "supercut",
+      "category": "Musical",
+      "tagline": "Five short volumes, 25 songs from 17 animated films. Start with Wild Horizons.",
+      "poster": "https://raw.githubusercontent.com/jhd3197/waltz/main/assets/poster.jpg",
+      "sources": [
+        {"tmdb": 8587, "title": "Film 1 (1994)"},
+        {"tmdb": 10545, "title": "Film 2 (1996)"},
+        {"tmdb": 10144, "title": "Film 3 (1989)"},
+        {"tmdb": 10530, "title": "Film 4 (1995)"},
+        {"tmdb": 37135, "title": "Film 5 (1999)"}
+      ]
     }
   ],
   "joined": [
