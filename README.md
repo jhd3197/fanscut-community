@@ -5,8 +5,8 @@ The list of fan cuts that [FansCut](https://github.com/jhd3197/FansCut) shows on
 against the viewer's own library, so it can say "Ready", "Missing Film 2",
 or offer an install.
 
-This repo is only the list. Each cut lives in its own repo with its recipe,
-`fanscut.json`. A recipe holds timestamps, ordering and fingerprints that
+Each cut lives in its own repo with its recipe, `fanscut.json`. Only
+[joined movies](#joined-movies) have their file here. A recipe holds timestamps, ordering and fingerprints that
 re-time the cuts to the viewer's own copies. **Nothing here, and nothing in a
 cut repo, contains video, audio, subtitles or artwork.** Viewers need their own
 copies of the films or episodes.
@@ -19,6 +19,21 @@ copies of the films or episodes.
 | Cut | Kind | Needs |
 |---|---|---|
 | [Took](https://github.com/jhd3197/took) | merge | [Film 1](https://www.themoviedb.org/movie/49051), [2](https://www.themoviedb.org/movie/57158) and [3](https://www.themoviedb.org/movie/122917), all Extended |
+
+## Joined movies
+
+These play whole films or episodes one after the other, as one movie. Each is one
+small file in [`joined/`](joined), and FansCut offers it when the viewer has the films.
+
+| Movie | What plays |
+|---|---|
+| Hike | Three films straight on, without the logos and credits in between |
+| Stag | Eight films with an intermission before each one |
+| Thaw | All 61 episodes of a show, without the openings, recaps and credits in between |
+
+To add one, press **Save as a cut file** on its page in FansCut, and put the file in `joined/` under
+its own name. Take the `title` and `note` out of each entry in `sources`, so no real names are
+in it. Then add it to `joined` in `index.json` and to this table. FansCut 0.1.19 and newer read them.
 
 ## How FansCut uses it
 

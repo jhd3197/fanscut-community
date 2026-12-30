@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "cuts": [
     {
       "name": "Took",
@@ -14,6 +14,20 @@
         {"tmdb": 57158, "title": "Film 2", "edition": "Extended"},
         {"tmdb": 122917, "title": "Film 3", "edition": "Extended"}
       ]
+    }
+  ],
+  "joined": [
+    {
+      "file": "joined/hike.json",
+      "about": "The three films played straight on, without the logos and credits in between."
+    },
+    {
+      "file": "joined/stag.json",
+      "about": "The eight films with an intermission before each one. The credits play only after the last."
+    },
+    {
+      "file": "joined/thaw.json",
+      "about": "All 61 episodes as one film, without the openings, recaps and credits in between."
     }
   ]
 }
