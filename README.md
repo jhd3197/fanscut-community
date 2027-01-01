@@ -5,7 +5,7 @@ Choose a poster here to see the recipe, the editions it uses and how to build it
 
 <p align="center">
   <a href="https://github.com/jhd3197/took"><img src="https://raw.githubusercontent.com/jhd3197/took/main/assets/poster.jpg" width="31%" alt="Took"></a>
-  <a href="https://github.com/jhd3197/leaf"><img src="https://raw.githubusercontent.com/jhd3197/leaf/main/assets/poster.jpg" width="31%" alt="Leaf Cut"></a>
+  <a href="https://github.com/jhd3197/leaf"><img src="https://raw.githubusercontent.com/jhd3197/leaf/main/tv/art/poster.jpg" width="31%" alt="Leaf Cut"></a>
   <a href="https://github.com/jhd3197/waltz"><img src="https://raw.githubusercontent.com/jhd3197/waltz/main/assets/poster.jpg" width="31%" alt="Waltz"></a>
 </p>
 
@@ -14,12 +14,15 @@ Choose a poster here to see the recipe, the editions it uses and how to build it
 | Open in FansCut | What you can make | What the main cut needs |
 | --- | --- | --- |
 | [Took](https://fanscut.com/community/jhd3197/took/) | Three films in one 5 h 12 min movie | [Film 1](https://www.themoviedb.org/movie/49051), [2](https://www.themoviedb.org/movie/57158) and [3](https://www.themoviedb.org/movie/122917), all Extended |
-| [Leaf Cut](https://fanscut.com/community/jhd3197/leaf/) | Two movies, with [Volume II](https://github.com/jhd3197/leaf/blob/main/outline-2.md) in draft (spoilers) | Episodes 1 to 19 of [the series](https://thetvdb.com/?tab=series&id=78857) |
+| [Leaf Cut](https://fanscut.com/community/jhd3197/leaf/) | [88 TV films](https://github.com/jhd3197/leaf/tree/main/tv) with optional opening and ending songs | Only the episodes for the film you pick, from the [first](https://thetvdb.com/?tab=series&id=78857) or [second](https://thetvdb.com/?tab=series&id=79824) series |
 | [Waltz](https://fanscut.com/community/jhd3197/waltz/) | [25 songs from 17 animated films](https://github.com/jhd3197/waltz/blob/main/film-cuts.md) in five volumes | The five animated films in [Wild Horizons](https://github.com/jhd3197/waltz/blob/main/film-cuts.md#waltz-i---wild-horizons) |
 
 [FansCut](https://github.com/jhd3197/FansCut) reads [the index](index.json) to show one card per project.
-The library check covers the main recipe. Look under **More from** on the project's page for the other
-volumes and extras. Each one has its own list of films or episodes.
+In FansCut 0.1.24 or newer, open **Leaf Cut** and choose a film by season, title or viewing order.
+FansCut checks the episodes for that film. Older versions open the archived first volume.
+
+For the other projects, look under **More from** for extra films and songs.
+Each one has its own list of films or episodes.
 
 The three projects host their own recipes and posters. Only [joined movies](#joined-movies) have their recipe here. The recipes contain timings and fingerprints so
 FansCut can match the scenes in your own copies. No films, episodes, soundtracks or subtitles are included.

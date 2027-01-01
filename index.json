@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "cuts": [
     {
       "name": "Took",
@@ -20,10 +20,11 @@
       "repo": "https://github.com/jhd3197/leaf",
       "kind": "cut",
       "category": "Anime",
-      "tagline": "Episodes 1 to 19 in one movie. Volume II (draft) covers episodes 20 to 80.",
-      "poster": "https://raw.githubusercontent.com/jhd3197/leaf/main/assets/poster.jpg",
+      "tagline": "Pick one of 88 TV films, with optional opening and ending songs.",
+      "poster": "https://raw.githubusercontent.com/jhd3197/leaf/main/tv/art/poster.jpg",
       "sources": [
-        {"tvdb": 78857, "title": "Episodes 1 to 19", "episodes": 19}
+        {"tvdb": 78857, "title": "First series", "episodes": 220, "optional": true},
+        {"tvdb": 79824, "title": "Second series", "episodes": 500, "optional": true}
       ]
     },
     {
